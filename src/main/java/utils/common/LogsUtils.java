@@ -3,15 +3,11 @@ package utils.common;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 public  class LogsUtils {
-   //    https://appium.readthedocs.io/en/latest/en/commands/session/logs/get-log/
 
     public static final String LOG_FILE_PATH = "test_outputs/logs";
-    private static final List<String> logs= Collections.synchronizedList(new ArrayList<>());
+    private static final ThreadLocal<StringBuilder> threadLogs = ThreadLocal.withInitial(StringBuilder::new);
     private LogsUtils() {
     }
 
@@ -20,7 +16,7 @@ public  class LogsUtils {
     }
 
     private static void record(String message) {
-        logs.add(message);
+        threadLogs.get().append(message).append("\n");
     }
 
     public static void trace(String... messages) {
@@ -54,10 +50,10 @@ public  class LogsUtils {
     }
 
     public static String getCapturedLogs() {
-        return String.join("\n", logs);
+        return threadLogs.get().toString();
     }
 
     public static void clearCapturedLogs() {
-        logs.clear();
+        threadLogs.remove();
     }
 }

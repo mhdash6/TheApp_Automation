@@ -1,5 +1,6 @@
 package utils.common;
 
+import org.jspecify.annotations.Nullable;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -43,7 +44,7 @@ public class PropertiesUtils {
         }
         return props.getProperty(key, defaultValue);
     }
-    public static String getProperty(String key) {
+    public static @Nullable String getProperty(String key) {
         return getProperty(key, null);
     }
 
