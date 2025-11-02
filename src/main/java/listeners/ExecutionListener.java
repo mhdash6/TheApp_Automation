@@ -3,6 +3,7 @@ package listeners;
 import org.testng.IExecutionListener;
 import utils.appium.ServerManager;
 import utils.appium.TakeScreenShot;
+import utils.appium.ServerLogs;
 import utils.common.AllureUtils;
 import utils.common.FilesUtils;
 import utils.common.LogsUtils;
@@ -15,6 +16,7 @@ public class ExecutionListener implements IExecutionListener {
     @Override
     public void onExecutionStart() {
         FilesUtils.createDirectoryIfNeeded(LogsUtils.LOG_FILE_PATH);
+        FilesUtils.createDirectoryIfNeeded(ServerLogs.SERVER_LOG_DIR);
         FilesUtils.createDirectoryIfNeeded(AllureUtils.Allure_Results_Path);
         FilesUtils.createDirectoryIfNeeded(TakeScreenShot.SCREEN_SHOTS_PATH);
         FilesUtils.createDirectoryIfNeeded(AllureUtils.Allure_Report_Path);

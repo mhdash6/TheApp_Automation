@@ -13,15 +13,17 @@ public class ServerManager {
 
     private static AppiumDriverLocalService getInstance() {
         if (instance == null) {
-            AppiumServiceBuilder builder = new AppiumServiceBuilder();
+            AppiumServiceBuilder builder = new AppiumServiceBuilder()
+                    .withArgument(() -> "--allow-insecure", "*:get_server_logs")
+                    .withArgument(() -> "--log-no-colors")
+                    .withArgument(() -> "--log-timestamp");
+                instance = builder.build();
             try {
-                builder.withLogOutput(new TerminalAndFileServerLogs());
-            }catch (FileNotFoundException e){
+                instance.addOutPutStream(new ServerLogs().getFileOut());
+            } catch (FileNotFoundException e) {
                 LogsUtils.error("Server log file could not be created: " + e.getMessage());
                 LogsUtils.info("Continuing with default server logging...");
             }
-                builder.withArgument(() -> "--log-no-colors");
-                instance = builder.build();
         }
         return instance;
     }
